@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quillstone - Minecraft: Java Edition launcher</title>
+<meta name="description" content="Quillstone is a lightweight desktop launcher for Minecraft: Java Edition with Modrinth and CurseForge support.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#14191e;--panel:#1c2228;--line:#2b333b;--text:#e6eaee;--muted:#9aa5af;--accent:#3fa45b;--accent-2:#f2b25c;--max:1080px}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+a{color:var(--accent-2)}
+a:hover{color:#ffd08f}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:12px;min-height:64px}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:18px;color:var(--text);text-decoration:none}
+nav .brand img{width:32px;height:32px;border-radius:8px}
+nav .links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+nav .links a{color:var(--muted);text-decoration:none;font-size:15px}
+nav .links a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center;padding:64px 0 48px}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+.hero p.lead{font-size:19px;color:var(--muted);margin:0 0 24px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--muted)}
+figure{margin:0}
+.shot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 28px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+ol.rules{margin:0;padding-left:22px}
+ol.rules li{margin:0 0 12px}
+ol.rules li::marker{color:var(--accent);font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.status dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:0}
+.status dt{color:var(--muted)}
+.status dd{margin:0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer p{margin:0 0 8px}
+@media (max-width:860px){
+.hero,.split{grid-template-columns:minmax(0,1fr);gap:32px}
+.hero{padding-top:40px}
+.grid{grid-template-columns:minmax(0,1fr)}
+.gallery{grid-template-columns:minmax(0,1fr)}
+nav .links{display:none}
+.status dl{grid-template-columns:minmax(0,1fr)}
+.status dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./"><img src="img/logo.svg" alt="" width="32" height="32">Quillstone</a>
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="#curseforge">CurseForge</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#status">Status</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>A lightweight launcher for Minecraft: Java Edition</h1>
+        <p class="lead">Quillstone installs the game and mod loaders, keeps every modpack in its own instance, and finds mods on Modrinth and CurseForge. It stays small and quiet while you play.</p>
+        <ul class="tags">
+          <li>Windows 10+</li>
+          <li>Linux</li>
+          <li>macOS (experimental)</li>
+          <li>Installer and portable</li>
+          <li>No telemetry</li>
+        </ul>
+      </div>
+      <figure>
+        <img class="shot" src="img/instances.webp" width="1100" height="700" alt="Quillstone main window: list of instances on the left, game log and Play button on the right">
+      </figure>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Features</h2>
+      <p class="sub">Built with Tauri 2 and Rust. All downloads, installs and launches run in Rust; the interface only displays them.</p>
+      <div class="grid">
+        <div class="card"><h3>Every version, every loader</h3><p>Release, snapshot, beta and alpha versions of the game with Vanilla, Forge, NeoForge, Fabric and Quilt. Only loaders that exist for the chosen version can be picked.</p></div>
+        <div class="card"><h3>Separate instances</h3><p>Each instance has its own folder, memory, JVM arguments, Java and window size. The right Java version is downloaded automatically.</p></div>
+        <div class="card"><h3>Modrinth and CurseForge</h3><p>Search with filters by game version, loader and category, install mods and modpacks with their dependencies, and update them.</p></div>
+        <div class="card"><h3>Import and export</h3><p>Modpacks in Quillstone, Modrinth (.mrpack) and CurseForge formats. On export you choose which folders go into the archive.</p></div>
+        <div class="card"><h3>Accounts</h3><p>Offline profiles and Ely.by accounts. Microsoft sign-in is built and waits for app approval. Saved logins are encrypted.</p></div>
+        <div class="card"><h3>Light on resources</h3><p>About 80 MB of RAM while idle on Windows. No video, web fonts or heavy animations. The interface is available in 33 languages.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="curseforge">
+    <div class="wrap split">
+      <div>
+        <h2>How Quillstone works with CurseForge</h2>
+        <p class="sub">Mod authors decide how their files are distributed. Quillstone follows those decisions and uses CurseForge's own servers.</p>
+        <ol class="rules">
+          <li><strong>No hosting, no mirrors.</strong> Quillstone never stores or re-uploads files. Every file comes from CurseForge's CDN, requested with the application's API key.</li>
+          <li><strong>Author settings are respected.</strong> If an author does not allow downloads from third-party apps, Quillstone does not download that file. It opens the page of that exact file on curseforge.com, and the user downloads it there.</li>
+          <li><strong>Downloads stay on CurseForge.</strong> After the user downloads such a file in the browser, Quillstone moves it from the Downloads folder into the instance, but only if its size and SHA-1 match the file listed by CurseForge.</li>
+          <li><strong>Credit to authors.</strong> Every project shows its author and a link to its CurseForge page.</li>
+          <li><strong>Gentle on the API.</strong> Files are cached and checked by hash, so the same file is not downloaded twice.</li>
+          <li><strong>Free.</strong> No ads, no subscriptions, no paid features.</li>
+        </ol>
+      </div>
+      <figure>
+        <img class="shot" src="img/manual-downloads.webp" width="1100" height="700" loading="lazy" alt="Dialog after installing a modpack: two files need a manual download, with buttons to open each file's page">
+        <figcaption>Files that authors keep on CurseForge only: the launcher opens their pages instead of downloading them.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="sub">Shown with placeholder data.</p>
+      <div class="gallery">
+        <figure>
+          <img class="shot" src="img/mods.webp" width="1100" height="700" loading="lazy" alt="Mods and modpacks screen: CurseForge search results with filters and a list of versions">
+          <figcaption>Searching CurseForge with filters.</figcaption>
+        </figure>
+        <figure>
+          <img class="shot" src="img/new-instance.webp" width="1100" height="700" loading="lazy" alt="New instance dialog: list of game versions, loader choice and Forge version">
+          <figcaption>Creating an instance: game version and loader.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="status" class="status">
+    <div class="wrap">
+      <h2>Status</h2>
+      <p class="sub">Quillstone is in early development. Builds are not public yet.</p>
+      <dl>
+        <dt>Version</dt><dd>0.1.0, pre-release</dd>
+        <dt>Platforms</dt><dd>Windows 10/11 x64 and Linux x64 are tested; macOS builds are experimental</dd>
+        <dt>Privacy</dt><dd>No telemetry and no analytics. The launcher only contacts the services it needs to download and run the game and mods.</dd>
+        <dt>Contact</dt><dd><a href="https://github.com/reverlite">reverlite on GitHub</a></dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+    <p>Quillstone is not affiliated with CurseForge, Overwolf or Modrinth.</p>
+  </div>
+</footer>
+</body>
+</html>

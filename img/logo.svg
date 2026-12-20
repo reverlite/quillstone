@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+  <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1024">
+    <stop offset="0" stop-color="#26343f"/>
+    <stop offset="1" stop-color="#141c23"/>
+  </linearGradient>
+  <radialGradient id="stone" cx="0.38" cy="0.32" r="0.8">
+    <stop offset="0" stop-color="#c3d1d4"/>
+    <stop offset="0.55" stop-color="#8399a0"/>
+    <stop offset="1" stop-color="#4d5f66"/>
+  </radialGradient>
+  <linearGradient id="quill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffe2a8"/>
+    <stop offset="0.6" stop-color="#f2b25c"/>
+    <stop offset="1" stop-color="#d9772e"/>
+  </linearGradient>
+</defs>
+<rect width="1024" height="1024" rx="224" fill="url(#bg)"/><circle cx="470" cy="470" r="250" fill="none" stroke="url(#stone)" stroke-width="130"/><g transform="translate(690,680) rotate(-40) scale(0.7)">
+<g>
+  <path d="M 0,-400 C 70,-330 125,-200 115,-60 C 105,60 55,140 10,190 L -10,190 C -62,130 -118,40 -122,-80 C -126,-210 -72,-330 0,-400 Z" fill="url(#quill)"/>
+  <g stroke="#1b252d" stroke-width="12" stroke-linecap="round">
+    <line x1="6" y1="-170" x2="112" y2="-215"/>
+    <line x1="6" y1="20" x2="95" y2="0"/>
+    <line x1="-6" y1="-260" x2="-98" y2="-290"/>
+    <line x1="-6" y1="-60" x2="-120" y2="-75"/>
+  </g>
+  <line x1="0" y1="-370" x2="0" y2="200" stroke="#fff4dc" stroke-width="12" stroke-linecap="round"/>
+  <path d="M -12,186 L 12,186 L 0,330 Z" fill="#2a3640"/>
+</g>
+</g></svg>
